@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asia: Materiali di Studio Completi</title>
+    <style>
+        :root {
+            --bg-color: #fdfbf7;
+            --text-color: #2c3e50;
+            --accent-geo: #4fc3f7; /* Azzurro per Territorio */
+            --accent-cli: #ffb74d; /* Arancio per Clima */
+            --accent-pop: #ef5350; /* Rosso per Popolazione */
+            --accent-eco: #66bb6a; /* Verde per Economia */
+            --card-front: #e3f2fd;
+            --card-back: #fff9c4;
+            --success: #66bb6a;
+            --error: #ef5350;
+        }
+
+        body {
+            font-family: 'Verdana', 'Segoe UI', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; }
+        
+        h1, h2 { text-align: center; color: #34495e; }
+        h1 { margin-bottom: 10px; font-size: 2.5rem; }
+        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 40px; }
+        
+        h3.section-header {
+            background: #eee;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        /* --- NAVIGAZIONE --- */
+        .nav-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+        }
+        .nav-link {
+            text-decoration: none;
+            color: #333;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            font-weight: bold;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        .nav-link:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
+        .nav-link.active { background: #34495e; color: white; }
+
+        /* --- 1. MAPPA CONCETTUALE (VISUAL GRID) --- */
+        .concept-map {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .map-box {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-top: 6px solid #ccc;
+        }
+
+        .map-box.geo { border-color: var(--accent-geo); }
+        .map-box.cli { border-color: var(--accent-cli); }
+        .map-box.pop { border-color: var(--accent-pop); }
+        .map-box.eco { border-color: var(--accent-eco); }
+
+        .map-title { font-size: 1.4rem; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        
+        .map-content ul { list-style: none; padding: 0; }
+        .map-content li { margin-bottom: 12px; padding-left: 15px; border-left: 3px solid #eee; }
+        .map-content strong { color: #555; display: block; margin-bottom: 3px; }
+
+        /* --- 2. RIASSUNTO (LISTE) --- */
+        .summary-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 50px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .summary-list { padding-left: 20px; }
+        .summary-list li { margin-bottom: 12px; }
+
+        /* --- 3. FLASHCARDS --- */
+        .flashcard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Carte leggermente più compatte */
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .card-container { perspective: 1000px; height: 200px; cursor: pointer; }
+        .card {
+            width: 100%; height: 100%; position: relative;
+            transform-style: preserve-3d; transition: transform 0.6s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 15px;
+        }
+        .card.flipped { transform: rotateY(180deg); }
+        .card-face {
+            position: absolute; width: 100%; height: 100%;
+            backface-visibility: hidden; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; padding: 15px;
+            text-align: center; border-radius: 15px; border: 2px solid #ecf0f1;
+            box-sizing: border-box;
+        }
+        .front { background-color: var(--card-front); color: #0277bd; font-weight: bold; font-size: 1rem; }
+        .back { background-color: var(--card-back); color: #333; transform: rotateY(180deg); overflow-y: auto; font-size: 0.95rem; }
+        .icon { font-size: 1.8rem; margin-bottom: 8px; display: block; }
+
+        /* --- 4. VERO O FALSO --- */
+        .quiz-container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .question-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 0; border-bottom: 1px solid #eee; flex-wrap: wrap; gap: 10px;
+        }
+        .q-text { flex: 1; font-weight: 500; font-size: 1.05rem; min-width: 250px; }
+        .q-btns { display: flex; gap: 10px; }
+        .btn {
+            padding: 8px 16px; border: 2px solid transparent; border-radius: 6px;
+            cursor: pointer; font-weight: bold; transition: all 0.2s;
+        }
+        .btn-t { background: #e8f5e9; color: #2e7d32; }
+        .btn-f { background: #ffebee; color: #c62828; }
+        .btn:hover { transform: scale(1.05); }
+        
+        .feedback { width: 100%; font-size: 0.9rem; margin-top: 5px; display: none; font-weight: bold;}
+        .correct-ans { color: var(--success); }
+        .wrong-ans { color: var(--error); }
+
+        /* Stati Bottoni */
+        .btn.selected-correct { background: var(--success); color: white; border-color: var(--success); }
+        .btn.selected-wrong { background: var(--error); color: white; border-color: var(--error); opacity: 0.5; text-decoration: line-through; }
+        .btn.faded { opacity: 0.4; pointer-events: none; }
+
+        @media (max-width: 600px) {
+            .concept-map { grid-template-columns: 1fr; }
+            .nav-bar { gap: 8px; }
+            .nav-link { font-size: 0.8rem; padding: 8px 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🏔️ L'Asia</h1>
+    <p class="subtitle">Materiali di studio interattivi e organizzati</p>
+
+    <div class="nav-bar">
+        <a href="#mappa" class="nav-link">1. Mappa Concettuale</a>
+        <a href="#riassunto" class="nav-link">2. Riassunto</a>
+        <a href="#flashcards" class="nav-link">3. Flashcards (50+)</a>
+        <a href="#quiz" class="nav-link">4. Vero o Falso</a>
+    </div>
+
+    <!-- 1. MAPPA CONCETTUALE -->
+    <h2 id="mappa">1. Mappa delle Informazioni</h2>
+    <div class="concept-map">
+        
+        <!-- TERRITORIO -->
+        <div class="map-box geo">
+            <div class="map-title"><span style="color:var(--accent-geo)">🌍</span> TERRITORIO & FISICA</div>
+            <div class="map-content">
+                <ul>
+                    <li><strong>I Confini Geografici</strong>
+                        L'Asia è saldata all'Europa dai Monti Urali e divisa dall'Africa dal Mar Rosso. A est, lo Stretto di Bering la separa dall'America.</li>
+                    <li><strong>Il Continente dei Record</strong>
+                        È il continente più vasto (44 milioni di km²) e anche quello con l'altitudine media più elevata (1000 metri).</li>
+                    <li><strong>Montagne e Vette</strong>
+                        Ospita le 10 cime più alte del mondo, tra cui l'Everest nell'Himalaya e il K2 nel Karakorum.</li>
+                    <li><strong>Altopiani Immensi</strong>
+                        Il Tibet è l'altopiano più alto e grande del mondo. Importanti sono anche gli altopiani della Siberia e del Deccan.</li>
+                    <li><strong>Acque Interne</strong>
+                        Il Mar Caspio è il lago salato più grande del pianeta. Il Lago Bajkal è il più profondo.</li>
+                    <li><strong>Le Zone Fisiche</strong>
+                        Si divide in: Nord freddo (taiga), Ovest arido (steppe), Est vario (Cina) e Sud vulcanico (arcipelaghi).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CLIMA -->
+        <div class="map-box cli">
+            <div class="map-title"><span style="color:var(--accent-cli)">☀️</span> CLIMA & AMBIENTI</div>
+            <div class="map-content">
+                <ul>
+                    <li><strong>La Grande Divisione</strong>
+                        Le imponenti montagne dell'Himalaya dividono il continente in due grandi aree climatiche distinte.</li>
+                    <li><strong>Asia Continentale (Nord e Ovest)</strong>
+                        È una zona arida perché lontana dal mare. Qui troviamo deserti freddi come il Gobi ed escursioni termiche estreme (-65°C in Russia).</li>
+                    <li><strong>Asia Costiera (Sud ed Est)</strong>
+                        È una zona molto umida grazie ai venti monsonici. Piove molto e la vegetazione è ricca e rigogliosa.</li>
+                    <li><strong>Deserti Estremi</strong>
+                        Il deserto del Taklimakan è noto come "il luogo senza ritorno" per le sue condizioni difficili.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- POPOLAZIONE -->
+        <div class="map-box pop">
+            <div class="map-title"><span style="color:var(--accent-pop)">👥</span> POPOLAZIONE & CULTURE</div>
+            <div class="map-content">
+                <ul>
+                    <li><strong>Un Mare di Persone</strong>
+                        In Asia vivono 4,5 miliardi di persone, che rappresentano circa il 60% dell'intera popolazione mondiale.</li>
+                    <li><strong>Dove vivono?</strong>
+                        La distribuzione è molto disuguale: le coste sono affollatissime, mentre le zone interne (come Siberia e Mongolia) sono quasi vuote.</li>
+                    <li><strong>Mosaico di Etnie</strong>
+                        L'etnia più numerosa è quella degli Han in Cina (92%). Ci sono anche i Bengali, i Russi e moltissimi altri gruppi.</li>
+                    <li><strong>Lingue Diverse</strong>
+                        Si parlano lingue di famiglie molto diverse: Indoeuropee a ovest, Sino-tibetane in Cina, Turche al centro e Austronesiane nelle isole.</li>
+                    <li><strong>Tutte le Religioni</strong>
+                        L'Asia è la culla delle grandi religioni: Islam (Ovest), Induismo (India), Buddismo (Est) e Cristianesimo (Filippine).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ECONOMIA -->
+        <div class="map-box eco">
+            <div class="map-title"><span style="color:var(--accent-eco)">🏭</span> ECONOMIA</div>
+            <div class="map-content">
+                <ul>
+                    <li><strong>La Fabbrica del Mondo</strong>
+                        L'Asia produce la maggior parte delle merci di largo consumo (vestiti, elettronica, oggetti) usate in tutto il pianeta.</li>
+                    <li><strong>Le Potenze Industriali</strong>
+                        Paesi come Cina, Giappone, Corea del Sud e Taiwan sono ricchi e tecnologicamente avanzati.</li>
+                    <li><strong>Le Risorse Energetiche</strong>
+                        Russia, Arabia Saudita e Iran basano la loro ricchezza sulla vendita di materie prime come petrolio e gas.</li>
+                    <li><strong>Eccezioni in Medio Oriente</strong>
+                        Israele e Turchia hanno sviluppato un'economia moderna basata su industria e servizi, non solo sul petrolio.</li>
+                    <li><strong>Ricchezza e Povertà</strong>
+                        Esistono enormi disuguaglianze: città futuristiche e ricche convivono con zone rurali ancora molto arretrate.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. RIASSUNTO LISTE -->
+    <h2 id="riassunto">2. Riassunto Concettuale per Punti</h2>
+    <div class="summary-section">
+        <h3>📍 Coordinate Geografiche</h3>
+        <ul class="summary-list">
+            <li>L'Asia è un blocco di terra compatto che si estende in tre grandi penisole a sud (Arabica, Indiana, Indocina) e tre arcipelaghi vulcanici a est.</li>
+            <li>Geograficamente è "attaccata" a tutti gli altri continenti: si unisce all'Europa tramite i Monti Urali e all'Africa tramite l'istmo di Suez.</li>
+            <li>Ospita due bacini d'acqua unici: il Mar Caspio, che è il lago più grande del mondo, e il Mar Morto, che è il punto più basso della Terra (-422m).</li>
+        </ul>
+
+        <h3>🏔️ Il "Tetto del Mondo"</h3>
+        <ul class="summary-list">
+            <li>L'Asia è il continente più alto in assoluto, con un'altitudine media di 1000 metri sul livello del mare.</li>
+            <li>Al centro del continente si trova un imponente sistema montuoso che comprende il Pamir, il Karakorum e l'Himalaya.</li>
+            <li>Gli altopiani sono vastissimi: il Tibet in Cina, la Siberia in Russia e il Deccan in India dominano il paesaggio.</li>
+            <li>Le grandi pianure, come quella Indo-Gangetica, sono fertilissime e permettono di nutrire miliardi di persone.</li>
+        </ul>
+
+        <h3>👥 Chi ci vive e dove</h3>
+        <ul class="summary-list">
+            <li>Esiste un'"Asia Vuota" nelle zone interne (Siberia, Mongolia, deserti) dove il clima estremo rende difficile la vita umana.</li>
+            <li>Al contrario, l'"Asia Piena" lungo le coste e i fiumi (India, Cina orientale) ospita una densità di popolazione altissima.</li>
+            <li>I popoli asiatici sono molto diversi tra loro per lingua e religione, creando un mosaico culturale unico al mondo.</li>
+        </ul>
+
+        <h3>💰 Ricchezza e Povertà</h3>
+        <ul class="summary-list">
+            <li>Alcuni paesi (come Giappone e Corea del Sud) sono diventati giganti tecnologici e industriali.</li>
+            <li>Altri paesi (come Arabia Saudita e Russia) sono ricchi grazie all'estrazione di petrolio e gas naturale.</li>
+            <li>Purtroppo rimangono zone di forte povertà, spesso causata da guerre (Yemen, Siria) o da dittature chiuse (Corea del Nord).</li>
+        </ul>
+    </div>
+
+    <!-- 3. FLASHCARDS -->
+    <h2 id="flashcards">3. Flashcards (Copertura Totale: 52 Carte)</h2>
+    <p style="text-align:center">Clicca su ogni carta per scoprire la risposta.</p>
+    
+    <h3 class="section-header">🌍 Geografia Fisica: Confini e Record</h3>
+    <div class="flashcard-grid">
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">⛰️</span>Quali monti separano Asia ed Europa?</div><div class="card-face back">Monti Urali.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🌊</span>Cosa divide l'Asia dall'Africa?</div><div class="card-face back">Il Mar Rosso.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🚢</span>Cosa divide l'Asia dall'America?</div><div class="card-face back">Lo Stretto di Bering.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🏝️</span>Come è collegata l'Asia all'Oceania?</div><div class="card-face back">Tramite grandi isole e arcipelaghi.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">📏</span>Quanto è grande l'Asia (km²)?</div><div class="card-face back">44,74 milioni di km² (Il più grande).</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🇪🇺</span>Quanto è grande rispetto all'Europa?</div><div class="card-face back">È grande 4 volte l'Europa.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">💧</span>Qual è la più grande distesa d'acqua interna?</div><div class="card-face back">Il Mar Caspio (lago salato).</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">⤵️</span>Qual è il punto più basso della Terra?</div><div class="card-face back">Il Mar Morto (-422 m).</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🧊</span>Qual è il lago più profondo del mondo?</div><div class="card-face back">Il Lago Bajkal (Russia).</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🌋</span>Origine geologica degli arcipelaghi (es. Giappone)?</div><div class="card-face back">Origine vulcanica (ci sono vulcani attivi).</div></div></div>
+    </div>
+
+    <h3 class="section-header">🏔️ Montagne, Altopiani e Fiumi</h3>
+    <div class="flashcard-grid">
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🧗</span>Altezza del Monte Everest?</div><div class="card-face back">8.848 metri.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🇳🇵</span>Nome nepalese dell'Everest?</div><div class="card-face back">Sagarmatha ("Dio del cielo").</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">💥</span>Come si è formato l'Himalaya?</div><div class="card-face back">Scontro tra placca Indiana e Euroasiatica.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🥈</span>Qual è la seconda cima del mondo?</div><div class="card-face back">Il K2 (8.611 m) nel Karakorum.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🗻</span>Qual è l'altopiano più alto e grande?</div><div class="card-face back">Il Tibet (media 4.500 m).</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">📍</span>Dove sono i monti Zagros?</div><div class="card-face back">Tra Turchia meridionale e Iran.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🏜️</span>Cos'è il Taklimakan?</div><div class="card-face back">Un deserto freddo detto "il luogo senza ritorno".</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🏞️</span>Che paesaggio domina l'Asia Ovest (Kazakistan)?</div><div class="card-face back">La steppa.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">❄️</span>Paesaggio del Nord Asia (Russia)?</div><div class="card-face back">Taiga, Tundra e Permafrost.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🌾</span>Altopiano fertile in India?</div><div class="card-face back">Altopiano del Deccan.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">📉</span>Cos'è il Bassopiano Turanico?</div><div class="card-face back">Vasta depressione vicino al Mar Caspio.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🌊</span>Fiume più lungo dell'Asia?</div><div class="card-face back">Fiume Azzurro (Cina).</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">⬆️</span>Dove sfociano i fiumi siberiani (Ob, Lena...)?</div><div class="card-face back">A Nord, nel Mar Glaciale Artico.</div></div></div>
+    </div>
+
+    <h3 class="section-header">☀️ Clima e Popolazione</h3>
+    <div class="flashcard-grid">
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🚧</span>Cosa divide Asia Costiera e Continentale?</div><div class="card-face back">La barriera dell'Himalaya.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🌵</span>Clima dell'Asia Continentale?</div><div class="card-face back">Arido, forti escursioni termiche.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🌧️</span>Clima dell'Asia Costiera?</div><div class="card-face back">Umido, piovoso (monsoni), fertile.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🥶</span>Record di freddo in Asia?</div><div class="card-face back">Jacuzia (Russia), fino a -65°C.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">👥</span>Popolazione totale Asia?</div><div class="card-face back">4,5 miliardi (60% mondiale).</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🏠</span>Abitanti Asia Costiera vs Continentale?</div><div class="card-face back">4,1 miliardi vs 450 milioni.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">⛺</span>Densità abitativa Mongolia?</div><div class="card-face back">Bassissima: 2 abitanti/km².</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🇨🇳</span>Percentuale etnia Han in Cina?</div><div class="card-face back">Circa il 92%.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🇧🇩</span>Numero etnia Bengali?</div><div class="card-face back">Circa 230 milioni.</div></div></div>
+    </div>
+
+    <h3 class="section-header">🗣️ Gruppi Umani, Lingue e Religioni</h3>
+    <div class="flashcard-grid">
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🗺️</span>Chi sono gli Indoeuropei?</div><div class="card-face back">Abitanti di India Nord, Iran, Russia.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">☪️</span>Religione dominante in Iran?</div><div class="card-face back">Islam Sciita.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🕉️</span>Religione dominante India Nord?</div><div class="card-face back">Induismo.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🏯</span>Gruppo Sino-Tibetano?</div><div class="card-face back">Cina (1,4 mld). Religione Antenati/Buddismo.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🕌</span>Gruppo Turco-Altaico?</div><div class="card-face back">Asia Centrale (es. Kazaki) e Turchia. Islamici.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🏝️</span>Gruppo Austronesiano?</div><div class="card-face back">Asia Sud-Est (Isole).</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🇮🇩</span>Religione Indonesia?</div><div class="card-face back">Islam (prevalente).</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🇵🇭</span>Religione Filippine?</div><div class="card-face back">Cristianesimo.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🇻🇳</span>Lingua del Vietnam?</div><div class="card-face back">Peculiare, con religione degli antenati.</div></div></div>
+    </div>
+
+    <h3 class="section-header">🏭 Economia e Sviluppo</h3>
+    <div class="flashcard-grid">
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🏷️</span>Soprannome economico dell'Asia?</div><div class="card-face back">"La fabbrica del mondo".</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">📈</span>Crescita "Asia Costiera"?</div><div class="card-face back">Eccezionale: industria, tecnologia, servizi.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">⛽</span>Economia "Asia Continentale"?</div><div class="card-face back">Basata su Materie Prime (Gas, Petrolio).</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🐯</span>Chi sono le "Tigri" (potenze storiche)?</div><div class="card-face back">Corea Sud, Taiwan, Singapore, Hong Kong.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">📱</span>Cosa produce Taiwan?</div><div class="card-face back">Elettronica di consumo e biciclette.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🛢️</span>Chi sono i giganti del petrolio?</div><div class="card-face back">Arabia Saudita, Emirati, Russia, Iran.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">💻</span>Eccezioni economiche in Medio Oriente?</div><div class="card-face back">Israele e Turchia (Industria/Servizi).</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🏨</span>Su cosa investono gli Emirati oggi?</div><div class="card-face back">Turismo, hotel, infrastrutture.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🇰🇵</span>Perché la Corea del Nord è povera?</div><div class="card-face back">È una feroce dittatura.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">💣</span>Perché Yemen e Siria sono poveri?</div><div class="card-face back">Distrutti da guerre e conflitti.</div></div></div>
+        <div class="card-container" onclick="flip(this)"><div class="card"><div class="card-face front"><span class="icon">🇯🇵</span>Economia del Giappone?</div><div class="card-face back">Avanzatissima industrializzazione.</div></div></div>
+    </div>
+
+    <!-- 4. VERO O FALSO -->
+    <h2 id="quiz">4. Vero o Falso (35 Domande)</h2>
+    <div class="quiz-container">
+        
+        <!-- Blocco 1: Territorio -->
+        <h3 style="margin-top:0">Geografia Fisica</h3>
+        <div id="q-geo"></div>
+
+        <!-- Blocco 2: Clima -->
+        <h3>Clima e Ambiente</h3>
+        <div id="q-cli"></div>
+
+        <!-- Blocco 3: Popolazione -->
+        <h3>Popolazione e Gruppi</h3>
+        <div id="q-pop"></div>
+
+        <!-- Blocco 4: Economia -->
+        <h3>Economia</h3>
+        <div id="q-eco"></div>
+
+    </div>
+    
+    <div style="height: 100px;"></div> <!-- Spazio finale -->
+</div>
+
+<script>
+    // FLASHCARDS LOGIC
+    function flip(el) {
+        el.querySelector('.card').classList.toggle('flipped');
+    }
+
+    // QUIZ DATA
+    const questions = [
+        // GEOGRAFIA (1-10)
+        { text: "L'Asia è separata dall'Africa dal Mar Mediterraneo.", ans: false, cat: "q-geo", feed: "È separata dal Mar Rosso." },
+        { text: "Il Tibet è grande quattro volte l'Italia.", ans: true, cat: "q-geo", feed: "Esatto, è immenso." },
+        { text: "Il Mar Caspio è un lago di acqua dolce.", ans: false, cat: "q-geo", feed: "È un lago salato." },
+        { text: "Il Monte K2 si trova nella catena dell'Himalaya.", ans: false, cat: "q-geo", feed: "Si trova nel Karakorum." },
+        { text: "L'altopiano del Deccan si trova al centro dell'India.", ans: true, cat: "q-geo", feed: "Giusto, ed è molto fertile." },
+        { text: "I fiumi siberiani (Lena, Ob) sfociano nel Mar Glaciale Artico.", ans: true, cat: "q-geo", feed: "Sì, verso nord." },
+        { text: "Il Giappone è un arcipelago di origine vulcanica.", ans: true, cat: "q-geo", feed: "Esatto, ha vulcani attivi." },
+        { text: "Il fiume Mekong attraversa la Russia.", ans: false, cat: "q-geo", feed: "Attraversa il Sud-Est asiatico." },
+        { text: "L'Everest si chiama Sagarmatha in lingua nepalese.", ans: true, cat: "q-geo", feed: "Significa 'Dio del cielo'." },
+        { text: "I Monti Zagros si trovano tra Cina e India.", ans: false, cat: "q-geo", feed: "Si trovano tra Turchia e Iran." },
+
+        // CLIMA (11-15)
+        { text: "L'Asia continentale riceve moltissima pioggia dagli oceani.", ans: false, cat: "q-cli", feed: "No, è arida perché le montagne bloccano le nuvole." },
+        { text: "La Jacuzia in Russia è una delle zone più calde dell'Asia.", ans: false, cat: "q-cli", feed: "È la più fredda (-65°C)." },
+        { text: "L'Asia costiera ha una vegetazione lussureggiante.", ans: true, cat: "q-cli", feed: "Vero, grazie alle piogge abbondanti." },
+        { text: "Il deserto di Gobi si trova a sud-ovest.", ans: false, cat: "q-cli", feed: "Si trova a nord-est." },
+        { text: "In Indonesia piove intensamente tutto l'anno.", ans: true, cat: "q-cli", feed: "Sì, clima equatoriale." },
+
+        // POPOLAZIONE (16-25)
+        { text: "L'Asia ospita circa il 60% della popolazione mondiale.", ans: true, cat: "q-pop", feed: "Sì, 4,5 miliardi di persone." },
+        { text: "La Mongolia ha una densità abitativa altissima.", ans: false, cat: "q-pop", feed: "Bassissima, solo 2 ab/km²." },
+        { text: "Gli abitanti a nord dell'Himalaya sono molti meno di quelli a sud.", ans: true, cat: "q-pop", feed: "Vero (450 milioni vs 4,1 miliardi)." },
+        { text: "Il gruppo Indoeuropeo comprende solo popoli cristiani.", ans: false, cat: "q-pop", feed: "Include Islamici, Induisti e Cristiani." },
+        { text: "L'etnia Han rappresenta la quasi totalità della popolazione cinese.", ans: true, cat: "q-pop", feed: "Il 92%." },
+        { text: "Nelle Filippine la religione prevalente è l'Islam.", ans: false, cat: "q-pop", feed: "È il Cristianesimo." },
+        { text: "Il gruppo Turco-Altaico è prevalentemente di religione islamica.", ans: true, cat: "q-pop", feed: "Esatto (es. Kazaki, Turchi)." },
+        { text: "In Iran la maggioranza è musulmana sciita.", ans: true, cat: "q-pop", feed: "Vero." },
+        { text: "Il gruppo austronesiano vive nell'Asia del Nord.", ans: false, cat: "q-pop", feed: "Vive nel Sud-Est (Isole)." },
+        { text: "Mumbai è una città poco popolosa.", ans: false, cat: "q-pop", feed: "È una delle più affollate." },
+
+        // ECONOMIA (26-35)
+        { text: "La Cina fa parte delle potenze economiche chiamate 'nuovi giganti'.", ans: true, cat: "q-eco", feed: "Vero, crescita esponenziale recente." },
+        { text: "L'economia russa si basa sull'esportazione di banane.", ans: false, cat: "q-eco", feed: "Si basa su gas e petrolio." },
+        { text: "Israele ha un forte settore tecnologico.", ans: true, cat: "q-eco", feed: "Sì, industria e servizi avanzati." },
+        { text: "Taiwan è specializzata nella produzione di elettronica.", ans: true, cat: "q-eco", feed: "Vero." },
+        { text: "L'Afghanistan è un paese ricco grazie al petrolio.", ans: false, cat: "q-eco", feed: "È povero a causa delle guerre." },
+        { text: "Gli Emirati Arabi stanno investendo solo nel petrolio.", ans: false, cat: "q-eco", feed: "Investono anche in turismo e servizi." },
+        { text: "Il Giappone è una delle nazioni più industrializzate.", ans: true, cat: "q-eco", feed: "Vero." },
+        { text: "Lo Yemen è un paese ricco e pacifico.", ans: false, cat: "q-eco", feed: "È povero e in guerra." },
+        { text: "L'Asia costiera è cresciuta economicamente negli ultimi 30 anni.", ans: true, cat: "q-eco", feed: "Crescita eccezionale." },
+        { text: "La Corea del Nord è una democrazia ricca.", ans: false, cat: "q-eco", feed: "È una dittatura povera." }
+    ];
+
+    // RENDER QUIZ
+    questions.forEach((q, index) => {
+        const container = document.getElementById(q.cat);
+        const div = document.createElement('div');
+        div.className = 'question-row';
+        div.innerHTML = `
+            <div class="q-text">${index + 1}. ${q.text}</div>
+            <div class="q-btns">
+                <button class="btn btn-t" onclick="check(this, ${q.ans}, true)">VERO</button>
+                <button class="btn btn-f" onclick="check(this, ${q.ans}, false)">FALSO</button>
+            </div>
+            <div class="feedback">${q.feed}</div>
+        `;
+        container.appendChild(div);
+    });
+
+    function check(btn, isTrue, userChoice) {
+        const parent = btn.parentElement;
+        const feedback = parent.nextElementSibling;
+        const allBtns = parent.querySelectorAll('.btn');
+
+        // Disabilita tasti
+        allBtns.forEach(b => b.classList.add('faded'));
+        btn.classList.remove('faded');
+
+        // Logica Colori
+        if (isTrue === userChoice) {
+            btn.classList.add('selected-correct');
+            feedback.innerHTML = "✅ ESATTO! " + feedback.innerHTML;
+            feedback.classList.add('correct-ans');
+        } else {
+            btn.classList.add('selected-wrong');
+            // Mostra quale era giusto
+            if(userChoice) parent.querySelector('.btn-f').classList.remove('faded'), parent.querySelector('.btn-f').classList.add('selected-correct');
+            else parent.querySelector('.btn-t').classList.remove('faded'), parent.querySelector('.btn-t').classList.add('selected-correct');
+            
+            feedback.innerHTML = "❌ ERRORE. " + feedback.innerHTML;
+            feedback.classList.add('wrong-ans');
+        }
+        feedback.style.display = 'block';
+    }
+
+</script>
+
+</body>
+</html>
